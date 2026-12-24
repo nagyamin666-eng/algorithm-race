@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithm Race</title>
+  <meta name="description" content="Race two sorting or pathfinding algorithms on the same input and see which does less work.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="sorting">
+  <header>
+    <h1>Algorithm Race</h1>
+    <div class="tabs" role="group" aria-label="Type of algorithm">
+      <button data-tab="sorting" aria-pressed="true">Sorting</button>
+      <button data-tab="paths" aria-pressed="false">Pathfinding</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="controls">
+      <button id="play" class="primary">Start race</button>
+      <button id="step">Step</button>
+      <button id="reset">Reset</button>
+      <button id="new-input">New input</button>
+      <label class="only-sorting">Input
+        <select id="shape">
+          <option value="random">Random</option>
+          <option value="nearly">Nearly sorted</option>
+          <option value="reversed">Reversed</option>
+          <option value="few">Few unique values</option>
+        </select>
+      </label>
+      <label class="only-paths">Draw
+        <select id="brush">
+          <option value="wall">Wall</option>
+          <option value="mud">Mud (costs 5)</option>
+          <option value="open">Erase</option>
+          <option value="start">Move start</option>
+          <option value="finish">Move finish</option>
+        </select>
+      </label>
+      <label>Speed
+        <input id="speed" type="range" min="1" max="10" step="0.5" value="7">
+      </label>
+    </div>
+
+    <p id="verdict" aria-live="polite"></p>
+
+    <div class="lanes">
+      <section class="lane" aria-label="Lane 1">
+        <div class="lane-head">
+          <select aria-label="Algorithm in lane 1"></select>
+          <span class="note"></span>
+        </div>
+        <div class="board"></div>
+        <p class="stats"></p>
+      </section>
+      <section class="lane" aria-label="Lane 2">
+        <div class="lane-head">
+          <select aria-label="Algorithm in lane 2"></select>
+          <span class="note"></span>
+        </div>
+        <div class="board"></div>
+        <p class="stats"></p>
+      </section>
+    </div>
+
+    <ul class="key only-sorting">
+      <li><i class="k-compare"></i>Comparing</li>
+      <li><i class="k-write"></i>Writing</li>
+    </ul>
+    <ul class="key only-paths">
+      <li><i class="k-start"></i>Start</li>
+      <li><i class="k-finish"></i>Finish</li>
+      <li><i class="k-wall"></i>Wall</li>
+      <li><i class="k-mud"></i>Mud</li>
+      <li><i class="k-explored"></i>Explored</li>
+      <li><i class="k-path"></i>Path</li>
+    </ul>
+  </main>
+
+  <script src="js/sorting.js"></script>
+  <script src="js/pathfinding.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
